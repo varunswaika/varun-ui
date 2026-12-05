@@ -22,6 +22,8 @@
   font-family: var(--site-font-pixel);
   font-weight: var(--site-weight-normal);
   line-height: var(--site-leading-tight);
+  /* Pixelify Sans joins "fi" into one glyph that reads as "A". */
+  font-variant-ligatures: none;
 }
 
 :where(code, kbd, samp, pre) {
@@ -85,6 +87,7 @@
   color: var(--site-color-fg);
   font-family: var(--site-font-pixel);
   font-size: var(--site-step--1);
+  font-variant-ligatures: none;
   line-height: 1.4;
   text-decoration: none;
   cursor: pointer;

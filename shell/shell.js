@@ -92,7 +92,8 @@ a:focus-visible, button:focus-visible {
   padding: var(--site-space-2, 0.5rem) var(--site-gutter, 1.25rem);
   background: var(--px-plate, #fffdf2);
   box-shadow: 0 var(--px-u, 3px) 0 0 var(--px-frame-line, #f2a922);
-  font-family: var(--site-font-pixel, monospace); font-size: var(--site-step--1, 1.0625rem); line-height: 1.4; }
+  font-family: var(--site-font-pixel, monospace); font-size: var(--site-step--1, 1.0625rem); line-height: 1.4;
+  font-variant-ligatures: none; }
 .home { display: inline-flex; align-items: center; gap: var(--site-space-2, 0.5rem);
   text-decoration: none; }
 .home:hover span { text-decoration: underline;
@@ -127,12 +128,14 @@ a:focus-visible, button:focus-visible {
     var(--px-u, 3px) calc(2 * var(--px-u, 3px)) 0 0 var(--px-frame-drop, #c46f1c),
     calc(2 * var(--px-u, 3px)) var(--px-u, 3px) 0 0 var(--px-frame-drop, #c46f1c),
     calc(2 * var(--px-u, 3px)) calc(2 * var(--px-u, 3px)) 0 0 var(--px-frame-drop, #c46f1c); }
-.about h2 { margin: 0 0 var(--site-space-2, 0.5rem); font: 400 1.375rem / 1.2 var(--site-font-pixel, monospace); }
+.about h2 { margin: 0 0 var(--site-space-2, 0.5rem); font: 400 1.375rem / 1.2 var(--site-font-pixel, monospace);
+  font-variant-ligatures: none; }
 .about p, .about ul, .about ol { margin: 0 0 var(--site-space-3, 0.75rem); }
 .about ul, .about ol { padding-left: 1.25rem; }
 .about .local { padding: var(--site-space-2, 0.5rem) var(--site-space-3, 0.75rem);
   background: var(--px-mint-soft, #e4f9f1); }
-.about .close { margin-top: var(--site-space-2, 0.5rem); font-family: var(--site-font-pixel, monospace); }
+.about .close { margin-top: var(--site-space-2, 0.5rem); font-family: var(--site-font-pixel, monospace);
+  font-variant-ligatures: none; }
 .foot { display: flex; flex-wrap: wrap; gap: var(--site-space-1, 0.25rem) var(--site-space-4, 1rem);
   justify-content: center; padding: var(--site-space-4, 1rem) var(--site-gutter, 1.25rem);
   border-top: var(--px-u, 3px) solid var(--px-meadow, #cfeaa0);
