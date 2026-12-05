@@ -19,7 +19,7 @@
         box-sizing: border-box;
       }
       main {
-        max-width: 60rem;
+        max-width: var(--site-page);
         margin: 0 auto;
         padding: var(--site-space-5);
       }
@@ -60,7 +60,10 @@
       }
       .spec {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(min(100%, calc(var(--site-measure) / 2)), 1fr)
+        );
         gap: var(--site-space-6);
       }
       .spec section > * + h3 {
@@ -175,7 +178,7 @@
         margin-top: var(--site-space-4);
       }
       .field label {
-        flex: 1 1 12rem;
+        flex: 1 1 calc(var(--site-measure) / 4);
         display: grid;
         gap: var(--site-space-1);
         font-family: var(--site-font-pixel);
@@ -209,7 +212,7 @@
         display: flex;
         flex-wrap: wrap;
         align-items: end;
-        gap: var(--site-space-2);
+        gap: var(--site-space-1);
         margin: 0;
         padding: 0;
         list-style: none;
