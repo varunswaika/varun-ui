@@ -1,12 +1,12 @@
 # varun-ui
 
-A Svelte 5 component library and design system in the pixel look. A cream ground, brown ink, square corners, Pixelify Sans for headings and keys, Newsreader for text, one colour for the main action and a named pastel palette; light only, and never purple or lavender. The colours and fonts come from `shell/tokens.css`.
+A Svelte 5 component library and design system in the pixel look: a cream ground, brown ink, square corners, Pixelify Sans for headings and keys, Newsreader for text, one colour for the main action and a named pastel palette.
 
 ![Pixel art: a catalogue page with buttons, a toggle, a slider, a checkbox, a card and pastel colour swatches](docs/banner.png)
 
 ## Try it
 
-[The catalogue](https://varunswaika.github.io/varun-ui/) shows every part. In a Svelte app:
+[The catalogue](https://varunswaika.github.io/varun-ui/) shows every part. It is light only and never uses purple or lavender. The colours and fonts come from `shell/tokens.css`. In a Svelte app:
 
 ```ts
 import { Button, StoryScene, Section } from "varunui";
@@ -24,9 +24,9 @@ make dev      # the catalogue site
 make build    # the catalogue site, built
 make test     # the shell's unit tests and types
 make lint     # Prettier, ESLint and svelte-check
-make check    # a clean install, then the full validate: formatting, generation, audits, svelte-check, packaging and publint
+make check    # a clean install, then everything: lint, tests, generation, audits, packaging and publint
 ```
 
-`npm run generate` writes `src/showcase/catalog.generated.ts` and `static/registry/*.json`; don't edit those by hand. CI runs lint and check.
+`npm run generate` writes `src/showcase/catalog.generated.ts` and `static/registry/*.json`; don't edit those by hand. CI runs make check.
 
-Status: complete (frozen 27 November 2026), see [STATUS.md](STATUS.md). MIT licence.
+Status: [STATUS.md](STATUS.md). MIT licence.
