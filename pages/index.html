@@ -2,13 +2,550 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>varun-ui</title>
-    <meta http-equiv="refresh" content="0; url=shell/example.html" />
-    <link rel="canonical" href="shell/example.html" />
+    <meta
+      name="description"
+      content="The pixel look every demo shares: colours, type and pieces from one stylesheet."
+    />
+    <meta name="color-scheme" content="light" />
+    <meta name="project" content="varun-ui" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="shell/shell.css" />
+    <script type="module" src="shell/shell.js"></script>
+    <style>
+      /* Only the shell's tokens: no colour, size or font of its own. */
+      * {
+        box-sizing: border-box;
+      }
+      main {
+        max-width: 60rem;
+        margin: 0 auto;
+        padding: var(--site-space-5);
+      }
+      h1 {
+        margin: 0 0 var(--site-space-2);
+        font-size: var(--site-step-1);
+      }
+      h2 {
+        margin: 0 0 var(--site-space-3);
+        font-size: var(--site-step-item);
+      }
+      .lede {
+        max-width: var(--site-measure);
+        margin: 0 0 var(--site-space-4);
+      }
+      .small,
+      .spec code,
+      .spec table {
+        font-size: var(--site-step--1);
+      }
+      .muted {
+        color: var(--site-color-muted);
+      }
+      .use {
+        display: flex;
+        align-items: center;
+        gap: var(--site-space-3);
+        margin: var(--px-u) var(--px-u) var(--site-space-6);
+        padding: var(--site-space-2) var(--site-space-2) var(--site-space-2)
+          var(--site-space-3);
+        background: var(--site-color-code-bg);
+      }
+      .use code {
+        flex: 1;
+        min-width: 0;
+        font-size: var(--site-step--1);
+        overflow-wrap: anywhere;
+      }
+      .spec {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+        gap: var(--site-space-6);
+      }
+      .spec section > * + h3 {
+        margin-top: var(--site-space-4);
+      }
+      h3 {
+        margin: 0 0 var(--site-space-2);
+        font-size: var(--site-step--1);
+        color: var(--site-color-muted);
+      }
+
+      /* Colour */
+      .inks {
+        display: grid;
+        gap: var(--site-space-1);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .inks li {
+        display: flex;
+        align-items: center;
+        gap: var(--site-space-2);
+      }
+      .chip {
+        flex: none;
+        width: var(--site-space-5);
+        height: var(--site-space-5);
+        background: var(--c);
+        box-shadow: 0 0 0 var(--site-rule-width) var(--site-color-rule);
+      }
+      .inks .hex {
+        margin-left: auto;
+      }
+      .pastels {
+        display: grid;
+        grid-template-columns: auto repeat(4, 1fr);
+        gap: var(--site-space-1);
+        align-items: center;
+      }
+      .pastels .chip {
+        width: auto;
+      }
+      .pastels span {
+        padding-right: var(--site-space-2);
+        font-family: var(--site-font-pixel);
+        font-size: var(--site-step--1);
+      }
+      .pastels b {
+        font: inherit;
+        font-family: var(--site-font-mono);
+        font-size: var(--site-step--1);
+        color: var(--site-color-muted);
+      }
+      .meanings {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--site-space-1) var(--site-space-4);
+        margin: 0;
+        font-size: var(--site-step--1);
+      }
+      .meanings span {
+        color: var(--c);
+        font-weight: var(--site-weight-bold);
+      }
+
+      /* Type */
+      .steps {
+        margin: 0;
+      }
+      .steps div {
+        padding: var(--site-space-1) 0;
+        border-bottom: var(--site-rule-width) solid var(--site-color-rule);
+      }
+      .steps dt {
+        overflow-wrap: anywhere;
+      }
+      .steps dd {
+        margin: 0;
+        color: var(--site-color-muted);
+        font-family: var(--site-font-mono);
+        font-size: var(--site-step--1);
+      }
+      .pixel {
+        font-family: var(--site-font-pixel);
+        font-variant-ligatures: none;
+        line-height: var(--site-leading-tight);
+      }
+      .mono {
+        font-family: var(--site-font-mono);
+      }
+      .s1 {
+        font-size: var(--site-step-1);
+      }
+      .sh {
+        font-size: var(--site-step-heading);
+      }
+      .si {
+        font-size: var(--site-step-item);
+      }
+      .s0 {
+        font-size: var(--site-step-0);
+      }
+      .sm {
+        font-size: var(--site-step--1);
+      }
+      .field {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: var(--site-space-2) var(--site-space-3);
+        margin-top: var(--site-space-4);
+      }
+      .field label {
+        flex: 1 1 12rem;
+        display: grid;
+        gap: var(--site-space-1);
+        font-family: var(--site-font-pixel);
+        font-size: var(--site-step--1);
+      }
+      .field input {
+        width: 100%;
+        margin: var(--px-u);
+        padding: var(--site-space-1) var(--site-space-2);
+        border: 0;
+        border-radius: 0;
+        background: var(--px-plate);
+        color: var(--site-color-fg);
+        font: var(--site-step--1) / var(--site-leading-body)
+          var(--site-font-body);
+        box-shadow:
+          0 calc(-1 * var(--px-u)) 0 0 var(--site-color-fg),
+          0 var(--px-u) 0 0 var(--site-color-fg),
+          calc(-1 * var(--px-u)) 0 0 0 var(--site-color-fg),
+          var(--px-u) 0 0 0 var(--site-color-fg);
+      }
+
+      /* Pieces */
+      .keys {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--site-space-2);
+        margin: 0 0 var(--site-space-4);
+      }
+      .space {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: var(--site-space-2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: var(--site-color-muted);
+        font-family: var(--site-font-mono);
+        font-size: var(--site-step--1);
+        line-height: var(--site-leading-tight);
+        text-align: center;
+      }
+      .space li::before {
+        content: "";
+        display: block;
+        width: var(--s);
+        height: var(--s);
+        margin: 0 auto var(--site-space-1);
+        background: var(--px-sunflower);
+        box-shadow: 0 0 0 var(--site-rule-width) var(--px-sunflower-mid);
+      }
+      .frames {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--site-space-4);
+      }
+      .frames > div {
+        padding: var(--site-space-3);
+      }
+      .frames p {
+        margin: 0;
+      }
+      .frames .px-frame-plain {
+        margin: var(--px-u);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .table {
+        padding: var(--site-space-2) var(--site-space-3);
+      }
+      th {
+        font-family: var(--site-font-pixel);
+        font-weight: var(--site-weight-normal);
+        text-align: left;
+      }
+      th,
+      td {
+        padding: var(--site-space-1) var(--site-space-2);
+        border-bottom: var(--site-rule-width) solid var(--site-color-rule);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .num {
+        text-align: right;
+      }
+      .aa {
+        display: inline-block;
+        min-width: var(--site-space-6);
+        padding: 0 var(--site-space-1);
+        background: var(--bg);
+        color: var(--fg);
+        text-align: center;
+      }
+    </style>
   </head>
   <body>
-    <p>
-      <a href="shell/example.html">The varun-ui shell, with an example page</a>
-    </p>
+    <main>
+      <h1>varun-ui</h1>
+      <p class="lede">
+        The pixel look every demo shares: colours, type and a few pieces, in one
+        stylesheet. Link it and a page matches the site.
+      </p>
+      <div class="use px-frame-plain">
+        <code id="tag"
+          >&lt;link rel="stylesheet"
+          href="https://varunswaika.github.io/varun-ui/shell/shell.css"&gt;</code
+        >
+        <button class="px-key pk-btn" type="button" id="copy">Copy</button>
+      </div>
+
+      <div class="spec">
+        <section aria-labelledby="h-colour">
+          <h2 id="h-colour">Colour</h2>
+          <h3>Ground and ink</h3>
+          <ul class="inks">
+            <li data-token="--site-color-bg"><i class="chip"></i></li>
+            <li data-token="--px-plate"><i class="chip"></i></li>
+            <li data-token="--site-color-rule"><i class="chip"></i></li>
+            <li data-token="--site-color-fg"><i class="chip"></i></li>
+            <li data-token="--site-color-muted"><i class="chip"></i></li>
+            <li data-token="--px-frame-line"><i class="chip"></i></li>
+            <li data-token="--px-frame-drop"><i class="chip"></i></li>
+            <li data-token="--site-color-focus"><i class="chip"></i></li>
+          </ul>
+          <h3>Pastels: soft, base, mid, deep</h3>
+          <div class="pastels" id="pastels"></div>
+          <h3>Meaning, always with the word</h3>
+          <p class="meanings">
+            <span style="--c: var(--site-mean-proved)">proved</span>
+            <span style="--c: var(--site-mean-measured)">measured</span>
+            <span style="--c: var(--site-mean-open)">open</span>
+            <span style="--c: var(--site-mean-against)">against</span>
+          </p>
+        </section>
+
+        <section aria-labelledby="h-type">
+          <h2 id="h-type">Type</h2>
+          <dl class="steps">
+            <div>
+              <dt class="pixel s1" data-sample>Sunflower field</dt>
+              <dd>title, pixel, --site-step-1</dd>
+            </div>
+            <div>
+              <dt class="pixel sh" data-sample>Sunflower field</dt>
+              <dd>heading, pixel, --site-step-heading</dd>
+            </div>
+            <div>
+              <dt class="pixel si" data-sample>Sunflower field</dt>
+              <dd>item, pixel, --site-step-item</dd>
+            </div>
+            <div>
+              <dt class="s0" data-sample>Sunflower field</dt>
+              <dd>body, Newsreader, --site-step-0</dd>
+            </div>
+            <div>
+              <dt class="sm" data-sample>Sunflower field</dt>
+              <dd>small, Newsreader, --site-step--1</dd>
+            </div>
+            <div>
+              <dt class="mono sm" data-sample>Sunflower field</dt>
+              <dd>code, IBM Plex Mono, --site-font-mono</dd>
+            </div>
+          </dl>
+          <form class="field" id="sample-form">
+            <label
+              >Sample text
+              <input id="sample" type="text" value="Sunflower field" />
+            </label>
+            <button class="px-key pk-btn" type="reset" id="reset" disabled>
+              Reset
+            </button>
+          </form>
+        </section>
+
+        <section aria-labelledby="h-pieces">
+          <h2 id="h-pieces">Keys and frames</h2>
+          <div class="keys">
+            <button class="px-key pk-btn" type="button">Key</button>
+            <button
+              class="px-key pk-btn"
+              type="button"
+              aria-pressed="true"
+              id="toggle"
+            >
+              Pressed
+            </button>
+            <button class="px-key pk-btn" type="button" disabled>
+              Disabled
+            </button>
+          </div>
+          <div class="frames">
+            <div class="px-frame">
+              <p class="pixel">px-frame</p>
+              <p class="small muted">Cards, tools, dialogs.</p>
+            </div>
+            <div class="px-frame-plain">
+              <p class="pixel">px-frame-plain</p>
+              <p class="small muted">Code and quiet boxes.</p>
+            </div>
+          </div>
+          <h3>Space, steps 1 to 8</h3>
+          <ol class="space">
+            <li style="--s: var(--site-space-1)">1</li>
+            <li style="--s: var(--site-space-2)">2</li>
+            <li style="--s: var(--site-space-3)">3</li>
+            <li style="--s: var(--site-space-4)">4</li>
+            <li style="--s: var(--site-space-5)">5</li>
+            <li style="--s: var(--site-space-6)">6</li>
+            <li style="--s: var(--site-space-7)">7</li>
+            <li style="--s: var(--site-space-8)">8</li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="h-contrast">
+          <h2 id="h-contrast">Contrast</h2>
+          <div class="px-frame table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Sample</th>
+                  <th scope="col">Text on ground</th>
+                  <th scope="col" class="num">Ratio</th>
+                </tr>
+              </thead>
+              <tbody id="contrast"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script type="module">
+      // Every value shown is read from the shell's tokens as the page loads.
+      const probe = document.createElement("i");
+      document.body.append(probe);
+      const rgb = (token) => {
+        probe.style.color = `var(${token})`;
+        return getComputedStyle(probe)
+          .color.match(/\d+/g)
+          .slice(0, 3)
+          .map(Number);
+      };
+      const hex = (token) =>
+        "#" +
+        rgb(token)
+          .map((n) => n.toString(16).padStart(2, "0"))
+          .join("");
+
+      for (const li of document.querySelectorAll(".inks li")) {
+        const token = li.dataset.token;
+        li.querySelector(".chip").style.setProperty("--c", `var(${token})`);
+        const name = document.createElement("code");
+        name.textContent = token;
+        const value = document.createElement("code");
+        value.className = "hex muted";
+        value.textContent = hex(token);
+        li.append(name, value);
+      }
+
+      const pastels = document.getElementById("pastels");
+      const shades = ["-soft", "", "-mid", "-deep"];
+      for (const hue of [
+        "sunflower",
+        "blue",
+        "mint",
+        "blush",
+        "peach",
+        "meadow",
+      ]) {
+        const name = document.createElement("span");
+        name.textContent = hue;
+        pastels.append(name);
+        for (const shade of shades) {
+          const token = `--px-${hue}${shade}`;
+          const cell = document.createElement("i");
+          const set = getComputedStyle(document.documentElement)
+            .getPropertyValue(token)
+            .trim();
+          if (set) {
+            cell.className = "chip";
+            cell.style.setProperty("--c", `var(${token})`);
+            cell.title = `${token} ${set}`;
+          }
+          pastels.append(cell);
+        }
+      }
+
+      // Contrast, by the WCAG formula, on the token values.
+      const lum = (c) => {
+        const [r, g, b] = c.map((v) => {
+          v /= 255;
+          return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const ratio = (a, b) => {
+        const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((p, q) => q - p);
+        return (x + 0.05) / (y + 0.05);
+      };
+      const pairs = [
+        ["--site-color-fg", "--site-color-bg"],
+        ["--site-color-muted", "--site-color-bg"],
+        ["--site-color-fg", "--px-sunflower"],
+        ["--px-blue-deep", "--px-blue-soft"],
+        ["--px-mint-deep", "--px-mint-soft"],
+        ["--px-blush-deep", "--px-blush-soft"],
+      ];
+      const body = document.getElementById("contrast");
+      for (const [fg, bg] of pairs) {
+        const row = body.insertRow();
+        const aa = document.createElement("span");
+        aa.className = "aa";
+        aa.textContent = "Aa";
+        aa.style.setProperty("--fg", `var(${fg})`);
+        aa.style.setProperty("--bg", `var(${bg})`);
+        row.insertCell().append(aa);
+        const names = document.createElement("code");
+        // "fg on bg"; a pastel pair reads "blue: deep on soft".
+        const short = (t) => t.replace(/^--(site-color-|px-)/, "");
+        const [hue, deep] = short(fg).split("-");
+        names.textContent = short(bg).startsWith(`${hue}-`)
+          ? `${hue}: ${deep} on ${short(bg).slice(hue.length + 1)}`
+          : `${short(fg)} on ${short(bg)}`;
+        row.insertCell().append(names);
+        const cell = row.insertCell();
+        cell.className = "num";
+        cell.textContent = ratio(fg, bg).toFixed(1) + ":1";
+      }
+      probe.remove();
+
+      // The sample field sets every type step; Reset is off until it changes.
+      const sample = document.getElementById("sample");
+      const reset = document.getElementById("reset");
+      const show = () => {
+        const text = sample.value || sample.defaultValue;
+        for (const dt of document.querySelectorAll("[data-sample]"))
+          dt.textContent = text;
+        reset.disabled = sample.value === sample.defaultValue;
+      };
+      sample.addEventListener("input", show);
+      document
+        .getElementById("sample-form")
+        .addEventListener("reset", () => setTimeout(show));
+      document
+        .getElementById("sample-form")
+        .addEventListener("submit", (e) => e.preventDefault());
+
+      const toggle = document.getElementById("toggle");
+      toggle.addEventListener("click", () => {
+        const on = toggle.getAttribute("aria-pressed") !== "true";
+        toggle.setAttribute("aria-pressed", String(on));
+        toggle.textContent = on ? "Pressed" : "Toggle";
+      });
+
+      const copy = document.getElementById("copy");
+      const tag = document.getElementById("tag");
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(
+            tag.textContent.replace(/\s+/g, " "),
+          );
+          copy.textContent = "Copied";
+        } catch {
+          getSelection().selectAllChildren(tag);
+          copy.textContent = "Press Ctrl+C";
+        }
+      });
+    </script>
   </body>
 </html>

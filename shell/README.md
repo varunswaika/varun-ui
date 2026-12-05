@@ -40,4 +40,6 @@ Style the page with the `--site-*` and `--px-*` tokens only. Never purple or lav
 
 ## Try it
 
-`example.html` uses every part. Serve the repository root and open `/shell/example.html`.
+`pages/index.html` is a specimen of the shell: its colours, type steps, keys, frames, a field and a table, each read from the tokens. It is the published root page. To see it locally, copy it beside `shell/` (as `.github/workflows/pages.yml` does) and serve that folder.
+
+`example.html` is the smallest page that uses the bar, the About panel and the footer. Serve the repository root and open `/shell/example.html`.

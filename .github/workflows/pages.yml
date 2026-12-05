@@ -1,5 +1,5 @@
 # Publishes shell/ to GitHub Pages at /varun-ui/shell/, the one copy every
-# demo page links. The root page (pages/index.html) points to it.
+# demo page links. The root page (pages/index.html) is a specimen of it.
 name: Deploy to GitHub Pages
 
 on:
