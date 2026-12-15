@@ -6,14 +6,16 @@ A Svelte 5 component library and design system in the pixel look: a cream ground
 
 ## Try it
 
-[The catalogue](https://varunswaika.github.io/varun-ui/) shows every part. It is light only and never uses purple or lavender. The colours and fonts come from `shell/tokens.css`. In a Svelte app:
+The [root page](https://varunswaika.github.io/varun-ui/) is a specimen of the shared shell: its colours, type, keys, frames and contrast, read from the tokens. It is light only and never uses purple or lavender. The colours and fonts come from `shell/tokens.css`.
+
+The full catalogue runs locally with `make dev` (run `npm install` first). The `varunui` package is not on npm; `make check` builds it into `dist/`. In a Svelte app:
 
 ```ts
 import { Button, StoryScene, Section } from "varunui";
 import "varunui/styles.css";
 ```
 
-The parts go from small to large, and each kind has one job: components (behaviour and state), pieces (small arrangements with no state), layouts (geometry only), blocks (one job on a page), pages, canvases (square posters) and characters (drawn figures). [DESIGN.md](DESIGN.md) has the design rules; [CONTRIBUTING.md](CONTRIBUTING.md) has the folder layout, how to add a part, and the contrast rules.
+The parts go from small to large, and each kind has one job: components (behaviour and state), pieces (small arrangements with no state), layouts (geometry only), blocks (one job on a page), pages, emails (static messages), canvases (square posters) and characters (drawn figures). [DESIGN.md](DESIGN.md) has the design rules; [CONTRIBUTING.md](CONTRIBUTING.md) has the folder layout, how to add a part, and the contrast rules.
 
 ## Build and test
 
